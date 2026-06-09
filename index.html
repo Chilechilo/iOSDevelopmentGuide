@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iOS Development Quick Guide 101</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<!-- Easter Egg: Double Dog -->
+<button class="easter-egg-button" id="dogButton" title="Secret dog">
+    🐾
+</button>
+
+<div class="dog-easter-egg" id="dogEasterEgg">
+    <div class="dog-card">
+        <button class="close-dog" id="closeDog">×</button>
+        <img src="perro_doble.png" alt="Double dog easter egg">
+        <p>Perro mode activated</p>
+    </div>
+</div>
+
+<script>
+    const dogButton = document.getElementById("dogButton");
+    const dogEasterEgg = document.getElementById("dogEasterEgg");
+    const closeDog = document.getElementById("closeDog");
+
+    dogButton.addEventListener("click", () => {
+        dogEasterEgg.classList.add("show");
+    });
+
+    closeDog.addEventListener("click", () => {
+        dogEasterEgg.classList.remove("show");
+    });
+
+    dogEasterEgg.addEventListener("click", (event) => {
+        if (event.target === dogEasterEgg) {
+            dogEasterEgg.classList.remove("show");
+        }
+    });
+</script>
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <h1 class="logo">iOS Quick Guide</h1>
+            <ul class="nav-links">
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+            </ul>
+        </nav>
+
+        <section class="hero-content">
+            <p class="tag">Final Exam Project</p>
+            <h2>iOS Development Quick Guide 101</h2>
+            <p>
+                A personal reference guide about essential iOS development topics, 
+                created as a study resource and portfolio piece.
+            </p>
+            <a href="#topics" class="hero-button">Explore the Guide</a>
+        </section>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h2>Introduction</h2>
+            <p>
+                This guide summarizes ten important topics covered during the iOS Development course.
+                Each section includes a short explanation, a code snippet, and a real use case based on
+                <strong>TurnoCheck</strong>, an iOS application designed to register employee check-ins and check-outs
+                from a mobile device.
+            </p>
+        </section>
+
+        <section id="topics" class="topics-section">
+            <h2 class="section-title">Topics Covered</h2>
+
+            <div class="topics-grid">
+
+                <article class="topic-card">
+                    <span class="topic-number">01</span>
+                    <h3>Mac OS X & Terminal</h3>
+                    <p>
+                        Mac OS X, also known as macOS, is the operating system used for iOS development because it supports Xcode,
+                        the official IDE for creating Apple applications. The Terminal is a command-line tool that allows developers
+                        to interact directly with the system using text commands. It is commonly used to navigate project folders,
+                        manage files, install tools, run scripts, and work with Git repositories. Learning basic Terminal commands
+                        is important because many development tasks are faster and more flexible from the command line.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>cd Desktop/TurnoCheck
+git status
+git add .
+git commit -m "Initial iOS project"
+git push origin main</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, Terminal was useful for uploading the project to GitHub
+                        and managing version control using Git commands.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">02</span>
+                    <h3>Swift Basics</h3>
+                    <p>
+                        Swift is the main programming language used to build applications for iOS, macOS, watchOS, and other Apple
+                        platforms. It is designed to be safe, modern, and easy to read. Swift includes important programming concepts
+                        such as variables, constants, functions, conditionals, loops, optionals, and type safety. These basics are
+                        the foundation for building any iOS app because they allow developers to store data, create logic, respond
+                        to user actions, and control how the application behaves.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>let employeeName = "Luis"
+var isCheckedIn = false
+
+func registerCheckIn() {
+    isCheckedIn = true
+    print("\(employeeName) has checked in.")
+}
+
+registerCheckIn()</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, Swift basics are used to store employee information,
+                        validate attendance status, and display messages after check-in or check-out.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">03</span>
+                    <h3>Data Structures</h3>
+                    <p>
+                        Data structures are ways to organize, store, and manage information inside a program. In Swift, common data
+                        structures include arrays, dictionaries, sets, and custom models created with structs or classes. They are
+                        useful when an app needs to handle multiple pieces of data, such as users, products, attendance records,
+                        messages, or settings. Choosing the right data structure helps make the code easier to understand and more
+                        efficient.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>struct Employee {
+    let id: Int
+    let name: String
+    var checkedIn: Bool
+}
+
+let employees = [
+    Employee(id: 1, name: "Ana", checkedIn: true),
+    Employee(id: 2, name: "Carlos", checkedIn: false),
+    Employee(id: 3, name: "Luis", checkedIn: true)
+]</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, an array of employees can be used to display registered workers
+                        and show whether each employee has checked in.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">04</span>
+                    <h3>OOP: Classes, Structs, Enums, and Protocols</h3>
+                    <p>
+                        Object-Oriented Programming is a programming approach that helps organize code into reusable and logical
+                        components. In Swift, structs and classes are used to model objects or entities, enums are used to represent
+                        a limited group of possible values, and protocols define rules that other types can follow. These tools help
+                        developers create cleaner code by separating responsibilities and making the app easier to expand or modify.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>enum AttendanceStatus {
+    case checkedIn
+    case checkedOut
+    case absent
+}
+
+struct AttendanceRecord {
+    let employeeName: String
+    let status: AttendanceStatus
+}
+
+protocol AttendanceService {
+    func saveRecord(_ record: AttendanceRecord)
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, an enum can represent the employee status, while structs can store
+                        attendance records in a clean and organized way.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">05</span>
+                    <h3>SwiftUI: Views, Layouts, and Modifiers</h3>
+                    <p>
+                        SwiftUI is Apple’s modern framework for building user interfaces using a declarative syntax. Instead of
+                        describing every step needed to update the screen, developers describe what the interface should look like,
+                        and SwiftUI updates it automatically when the data changes. SwiftUI uses views to represent elements on the
+                        screen, layouts such as VStack and HStack to organize content, and modifiers to change appearance, spacing,
+                        colors, fonts, and behavior.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import SwiftUI
+
+struct HomeView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("TurnoCheck")
+                .font(.largeTitle)
+                .bold()
+
+            Text("Employee attendance system")
+                .foregroundStyle(.secondary)
+
+            Button("Check In") {
+                print("Employee checked in")
+            }
+            .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, SwiftUI can be used to build the home screen where employees
+                        register their check-in and check-out.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">06</span>
+                    <h3>MVVM + @Observable</h3>
+                    <p>
+                        MVVM stands for Model-View-ViewModel, an architecture pattern used to separate the responsibilities of an
+                        application. The Model represents the data, the View displays the user interface, and the ViewModel contains
+                        the logic that connects both. This separation makes the project easier to organize, test, and maintain. The
+                        @Observable macro allows SwiftUI views to automatically react when data inside a ViewModel changes, making
+                        the interface update without needing manual refresh logic.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import SwiftUI
+
+@Observable
+class AttendanceViewModel {
+    var isCheckedIn = false
+    var message = "You are currently checked out."
+
+    func checkIn() {
+        isCheckedIn = true
+        message = "Check-in registered successfully."
+    }
+
+    func checkOut() {
+        isCheckedIn = false
+        message = "Check-out registered successfully."
+    }
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, MVVM can separate the attendance screen from the logic that
+                        manages check-in and check-out actions.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">07</span>
+                    <h3>Navigation: NavigationStack and TabView</h3>
+                    <p>
+                        Navigation is the way users move between different screens inside an app. In SwiftUI, NavigationStack is used
+                        to create a navigation flow where users can move from one screen to another, such as from a list to a detail
+                        view. TabView is used to divide an app into main sections through tabs, making it easier for users to access
+                        important areas. Good navigation improves the user experience because it makes the app feel organized and
+                        intuitive.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import SwiftUI
+
+struct MainView: View {
+    var body: some View {
+        TabView {
+            NavigationStack {
+                HomeView()
+            }
+            .tabItem {
+                Label("Home", systemImage: "house")
+            }
+
+            ProfileView()
+                .tabItem {
+                    Label("Profile", systemImage: "person")
+                }
+        }
+    }
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, TabView can be used to separate Home, Attendance History,
+                        and Profile sections.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">08</span>
+                    <h3>Lists and Tables</h3>
+                    <p>
+                        Lists and tables are used to display collections of information in a structured and scrollable format. In
+                        SwiftUI, List makes it easy to show repeated data such as records, users, tasks, products, or history logs.
+                        Lists can also support navigation, deletion, filtering, and dynamic updates. They are especially useful in
+                        apps that need to present stored information clearly and allow the user to interact with each item.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import SwiftUI
+
+struct AttendanceListView: View {
+    let records = [
+        "Ana - Checked In",
+        "Carlos - Checked Out",
+        "Luis - Checked In"
+    ]
+
+    var body: some View {
+        List(records, id: \.self) { record in
+            Text(record)
+        }
+        .navigationTitle("Attendance Records")
+    }
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, a list can show the attendance history of employees,
+                        including their names and attendance status.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">09</span>
+                    <h3>WebView & HTTP: REST / JSON</h3>
+                    <p>
+                        HTTP communication allows an iOS app to send and receive information from web services. REST APIs are commonly
+                        used to connect mobile apps with backend servers, and JSON is one of the most common formats for exchanging
+                        data. In Swift, URLSession can be used to make network requests, while Codable helps convert JSON data into
+                        Swift models. This is important for apps that need login systems, online databases, remote records, or real-time
+                        information from a server.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import Foundation
+
+struct User: Codable {
+    let id: Int
+    let name: String
+}
+
+func fetchUsers() async throws -> [User] {
+    let url = URL(string: "https://example.com/api/users")!
+    let (data, _) = try await URLSession.shared.data(from: url)
+    return try JSONDecoder().decode([User].self, from: data)
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, REST and JSON could be used to send attendance records to a server
+                        and retrieve employee information from a database.
+                    </p>
+                </article>
+
+                <article class="topic-card">
+                    <span class="topic-number">10</span>
+                    <h3>Camera & QR Reader</h3>
+                    <p>
+                        The camera is an important device feature that can be integrated into iOS apps for taking photos, scanning
+                        documents, or reading QR codes. A QR reader allows an app to quickly capture encoded information and use it
+                        for identification, validation, or navigation. This feature is useful when an app needs fast input without
+                        requiring the user to type manually. In real projects, QR scanning can improve speed, reduce errors, and make
+                        the app feel more practical.
+                    </p>
+
+                    <h4>Code Snippet</h4>
+                    <pre><code>import SwiftUI
+
+struct QRPlaceholderView: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "qrcode.viewfinder")
+                .font(.system(size: 80))
+
+            Text("Scan employee QR code")
+                .font(.headline)
+
+            Text("The camera will be used to identify the employee.")
+                .foregroundStyle(.secondary)
+        }
+        .padding()
+    }
+}</code></pre>
+
+                    <h4>Real Use Case</h4>
+                    <p>
+                        In TurnoCheck, a QR reader can be used so employees scan their personal QR code
+                        when arriving or leaving work.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="conclusion" class="conclusion">
+            <h2>Conclusion</h2>
+            <p>
+                This guide summarizes important concepts for iOS development, including Swift basics,
+                data structures, SwiftUI, MVVM, navigation, lists, HTTP requests, and QR scanning.
+                These topics are connected because they can work together inside a complete mobile app.
+            </p>
+
+            <p>
+                The TurnoCheck project is a practical example of how iOS development can solve a real problem:
+                registering employee entries and exits from a mobile device. This guide can be used as a study
+                resource and as a portfolio piece for future projects.
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Created by Luis Angel Hernandez Corrales | 13480 | Programacion de Dispositivos Moviles II | Universidad La Salle Chihuahua</p>
+    </footer>
+
+</body>
+</html>
+

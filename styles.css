@@ -1,0 +1,375 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+/* Header / Hero */
+
+.hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #111827, #1d4ed8, #38bdf8);
+    color: white;
+    padding: 24px 8%;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.9;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    line-height: 1;
+    margin-bottom: 24px;
+    letter-spacing: -2px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 680px;
+    opacity: 0.92;
+    margin-bottom: 34px;
+}
+
+.hero-button {
+    width: fit-content;
+    background: white;
+    color: #1d4ed8;
+    text-decoration: none;
+    font-weight: 800;
+    padding: 14px 22px;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+}
+
+/* Main sections */
+
+main {
+    padding: 70px 8%;
+}
+
+.intro,
+.conclusion {
+    max-width: 1000px;
+    margin: 0 auto 70px;
+    background: white;
+    padding: 36px;
+    border-radius: 24px;
+    box-shadow: 0 16px 45px rgba(15, 23, 42, 0.08);
+}
+
+.intro h2,
+.conclusion h2 {
+    font-size: 2rem;
+    margin-bottom: 18px;
+    color: #111827;
+}
+
+.intro p,
+.conclusion p {
+    font-size: 1.05rem;
+    color: #4b5563;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 42px;
+    color: #111827;
+}
+
+/* Topics */
+
+.topics-section {
+    margin-bottom: 70px;
+}
+
+.topics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.topic-card {
+    background: white;
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 16px 45px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.topic-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.13);
+}
+
+.topic-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1d4ed8;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.topic-card h3 {
+    font-size: 1.45rem;
+    margin-bottom: 14px;
+    color: #111827;
+}
+
+.topic-card h4 {
+    font-size: 1rem;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    color: #1d4ed8;
+}
+
+.topic-card p {
+    color: #4b5563;
+}
+
+/* Code blocks */
+
+pre {
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 18px;
+    border-radius: 16px;
+    overflow-x: auto;
+    margin: 12px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.9rem;
+}
+
+p code {
+    background: #eef2ff;
+    color: #1d4ed8;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Footer */
+
+.footer {
+    background: #111827;
+    color: white;
+    text-align: center;
+    padding: 26px 8%;
+}
+
+.footer p {
+    opacity: 0.85;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .topics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 85vh;
+    }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        align-items: flex-start;
+        gap: 16px;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 16px;
+    }
+
+    main {
+        padding: 50px 5%;
+    }
+
+    .intro,
+    .conclusion,
+    .topic-card {
+        padding: 24px;
+        border-radius: 20px;
+    }
+
+    .hero {
+        padding: 24px 5%;
+    }
+
+    .hero-content h2 {
+        letter-spacing: -1px;
+    }
+}
+
+/* Easter Egg */
+
+.easter-egg-button {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 54px;
+    height: 54px;
+    border: none;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #1d4ed8;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+    z-index: 1000;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.easter-egg-button:hover {
+    transform: translateY(-4px) rotate(8deg);
+    box-shadow: 0 22px 55px rgba(15, 23, 42, 0.3);
+}
+
+.dog-easter-egg {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 2000;
+}
+
+.dog-easter-egg.show {
+    display: flex;
+}
+
+.dog-card {
+    position: relative;
+    background: white;
+    padding: 22px;
+    border-radius: 24px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+    animation: dogPop 0.25s ease;
+}
+
+.dog-card img {
+    width: 100%;
+    border-radius: 18px;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.dog-card p {
+    color: #1f2937;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.close-dog {
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #111827;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes dogPop {
+    from {
+        transform: scale(0.85) rotate(-2deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
